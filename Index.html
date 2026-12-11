@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Instagram Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10121b;
+ color:white;
+}
+header{
+ background:linear-gradient(120deg,#833ab4,#fd1d1d,#fcb045);
+ padding:25px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+.container{padding:15px;max-width:850px;margin:auto}
+h2{font-size:19px;margin-top:25px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#202433;
+ padding:15px;
+ border-radius:13px;
+ border:1px solid #34394b;
+}
+.card h3{margin:0 0 12px}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border:1px solid #454b60;
+ border-radius:8px;
+ background:#171b28;
+ color:white;
+ font-size:14px;
+}
+button,.open{
+ display:inline-block;
+ border:0;
+ padding:11px;
+ border-radius:8px;
+ background:#e04491;
+ color:white;
+ font-weight:bold;
+ text-decoration:none;
+ text-align:center;
+ cursor:pointer;
+}
+.open{width:100%;margin-top:8px}
+.secondary{background:#414b65}
+.full{width:100%;margin-top:10px}
+textarea{min-height:115px;resize:vertical}
+.footer{text-align:center;color:#aab0c1;padding:25px}
+@media(max-width:400px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📱 MY INSTAGRAM HUB</h1>
+<p>Instagram + Facebook Management Dashboard</p>
+</header>
+
+<div class="container">
+
+<h2>📸 आपके 10 Instagram अकाउंट</h2>
+<div class="grid" id="accounts"></div>
+
+<h2>🔵 Facebook</h2>
+<div class="card">
+<h3>Facebook Page / Profile</h3>
+<input id="facebook" placeholder="Facebook URL">
+<button class="full" onclick="saveFacebook()">Save Facebook Link</button>
+<a class="open" href="https://www.facebook.com/" target="_blank" rel="noopener">Open Facebook ↗</a>
+</div>
+
+<h2>✍️ Caption और Hashtags Manager</h2>
+<div class="card">
+<input id="captionTitle" placeholder="पोस्ट का टाइटल">
+<textarea id="caption" placeholder="अपना Caption और Hashtags यहाँ लिखें..."></textarea>
+
+<button class="full" onclick="copyCaption()">📋 Copy Caption</button>
+<button class="full secondary" onclick="saveCaption()">💾 Save Caption</button>
+<button class="full secondary" onclick="clearCaption()">Clear</button>
+</div>
+
+<h2>🌐 Social Media Links</h2>
+<div class="grid">
+<a class="open" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+<a class="open" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a>
+</div>
+
+</div>
+
+<div class="footer">
+MY INSTAGRAM HUB ❤️<br>
+Your Social Media Dashboard
+</div>
+
+<script>
+const container=document.getElementById("accounts");
+
+for(let i=1;i<=10;i++){
+ let saved=localStorage.getItem("account"+i)||"";
+
+ container.innerHTML+=`
+ <div class="card">
+ <h3>📸 Instagram ${i}</h3>
+ <input id="name${i}" placeholder="Username" value="${saved}">
+ <button class="full secondary" onclick="saveAccount(${i})">
+ Save Account
+ </button>
+ <button class="full" onclick="openAccount(${i})">
+ Open Instagram ↗
+ </button>
+ </div>`;
+}
+
+function saveAccount(i){
+ let value=document.getElementById("name"+i).value.trim();
+ localStorage.setItem("account"+i,value);
+ alert("Account "+i+" का लिंक सेव हो गया!");
+}
+
+function openAccount(i){
+ let value=document.getElementById("name"+i).value.trim();
+ if(!value){
+ alert("पहले Instagram Username डालें");
+ return;
+ }
+ let url=value.startsWith("http")
+ ? value
+ : "https://www.instagram.com/"+value.replace(/^@/,"")+"/";
+ window.open(url,"_blank");
+}
+
+function saveFacebook(){
+ let value=document.getElementById("facebook").value.trim();
+ localStorage.setItem("facebookLink",value);
+ alert("Facebook लिंक सेव हो गया!");
+}
+
+document.getElementById("facebook").value=
+ localStorage.getItem("facebookLink")||"";
+
+function copyCaption(){
+ let text=document.getElementById("caption").value;
+ if(!text){alert("पहले Caption लिखें");return;}
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("Caption Copy हो गया!"))
+ .catch(()=>alert("Copy नहीं हुआ, टेक्स्ट को मैन्युअली कॉपी करें"));
+}
+
+function saveCaption(){
+ localStorage.setItem("myCaption",
+ document.getElementById("caption").value);
+ alert("Caption सेव हो गया!");
+}
+
+function clearCaption(){
+ document.getElementById("caption").value="";
+}
+
+document.getElementById("caption").value=
+ localStorage.getItem("myCaption")||"";
+</script>
+
+</body>
+</html>
+  
